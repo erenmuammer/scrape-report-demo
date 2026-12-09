@@ -19,17 +19,18 @@ h1{font-size:108px;line-height:1.02;margin:18px 0 0;font-weight:700;letter-spaci
 <script>
 const q = new URLSearchParams(location.search);
 const mode = q.has("end") ? "end" : q.has("video") ? "video" : "cover";
-const [W, H, pad, top] = mode === "cover" ? [1600, 1200, 120, 150] : [1920, 1080, 150, 130];
+const [W, H, pad, padTop] = mode === "cover" ? [1600, 1200, 120, 150] : [1920, 1080, 150, 130];
 const p = document.getElementById("p");
-p.style.width = W + "px"; p.style.height = H + "px"; p.style.padding = top + "px " + pad + "px";
+p.style.width = W + "px"; p.style.height = H + "px"; p.style.padding = padTop + "px " + pad + "px";
 p.style.setProperty("--pad", pad + "px");
-fetch("figures.json").then(r => r.json()).then(f => {
+
+fetch("../figures.json").then(r => r.json()).then(f => {
   if (mode === "end") {
     p.classList.add("end");
     p.innerHTML = `<p class="k">Competitor price watcher, demo</p>
       <h1>Your competitors' prices,<br>checked on a schedule.</h1>
       <p class="sub">Only data you are allowed to collect, at a pace the site can take.
-      Report, dashboard and exports in the format you already use.</p>
+      A short daily report, a dashboard, and CSV and XLSX exports.</p>
       <div class="foot">Muammer Eren. The shops, products and prices in this demo are made up.</div>`;
     return;
   }

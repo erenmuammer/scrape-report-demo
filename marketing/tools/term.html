@@ -2,14 +2,14 @@
 <html><head><meta charset="utf-8"><title>terminal</title>
 <style>
 html,body{margin:0;height:100%;background:#0b1220}
-body{display:flex;flex-direction:column;font:21px/1.5 "SF Mono",Menlo,Consolas,monospace;color:#e4e4e7}
-.bar{background:#1c2536;color:#cbd5e1;font:17px "Helvetica Neue",Helvetica,Arial,sans-serif;padding:14px 24px}
+body{display:flex;flex-direction:column;font:20px/1.5 "SF Mono",Menlo,Consolas,monospace;color:#e4e4e7}
+.bar{background:#1c2536;color:#cbd5e1;font:15px "Helvetica Neue",Helvetica,Arial,sans-serif;padding:14px 24px}
 #out{flex:1;overflow:hidden;padding:20px 28px;white-space:pre-wrap}
 .cmd{color:#93c5fd}.ok{color:#4ade80}.bad{color:#f87171}.head{color:#67e8f9;font-weight:bold}.dim{color:#94a3b8}
 .cursor{display:inline-block;width:11px;height:22px;background:#e4e4e7;vertical-align:-4px;animation:b 1s step-end infinite}
 @keyframes b{50%{opacity:0}}
-#cap{position:fixed;left:50%;bottom:44px;transform:translateX(-50%);max-width:1500px;background:rgba(17,24,39,.92);color:#fff;
- font:30px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;padding:16px 26px;border-radius:6px;display:none;text-align:center}
+#cap{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);max-width:1150px;background:rgba(17,24,39,.92);color:#fff;
+ font:23px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;padding:16px 26px;border-radius:6px;display:none;text-align:center;pointer-events:none}
 #cap.top{bottom:auto;top:84px}
 </style></head>
 <body>

@@ -227,8 +227,7 @@ function showDetail() {
     for (let i = 0; i <= 4; i++) { const t = t0 + (t1 - t0) * i / 4;
       svg += `<text x="${x(t)}" y="${H - 8}" text-anchor="${i === 0 ? "start" : i === 4 ? "end" : "middle"}">${fmtTime(new Date(t).toISOString())}</text>`; }
     svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(p.ours)}" y2="${y(p.ours)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
-    svg += `<text x="${W - m.r + 6}" y="${y(p.ours) + 4}" style="fill:var(--ink)">Ours ${money(p.ours)}</text>`;
-    const labels = [];
+    const labels = [{s: "ours", y: y(p.ours), v: p.ours}];
     for (const {s, pts} of series) {
       let d = "";
       pts.forEach(([t, v], i) => { d += i === 0 ? `M${x(t)},${y(v)}` : `H${x(t)}V${y(v)}`; });
@@ -239,7 +238,7 @@ function showDetail() {
     }
     labels.sort((a, b) => a.y - b.y);
     for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 14) labels[i].y = labels[i - 1].y + 14;
-    for (const l of labels) svg += `<text x="${W - m.r + 6}" y="${l.y + 4}" style="fill:var(--ink)">${D.shops[l.s]} ${money(l.v)}</text>`;
+    for (const l of labels) svg += `<text x="${W - m.r + 6}" y="${l.y + 4}" style="fill:var(--ink)">${l.s === "ours" ? "Ours" : D.shops[l.s]} ${money(l.v)}</text>`;
     svg += `<line id="xh" y1="${m.t}" y2="${H - m.b}" stroke="#9aa1b0" visibility="hidden"/><rect id="hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/>`;
     box.dataset.t0 = t0; box.dataset.t1 = t1; box._geom = {x, t0, t1, m, W, series};
   }

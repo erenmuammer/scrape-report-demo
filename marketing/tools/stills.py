@@ -19,7 +19,7 @@ from playwright.sync_api import sync_playwright
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 IMG = ROOT / "marketing" / "images"
-LIVE = "https://erenmuammer.github.io/scrape-report-demo"
+LIVE = os.environ.get("LIVE_BASE", "https://erenmuammer.github.io/scrape-report-demo")
 
 
 def serve(directory: Path, port: int):

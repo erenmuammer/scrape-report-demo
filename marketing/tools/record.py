@@ -28,16 +28,16 @@ ROOT = HERE.parents[1]
 WORK = ROOT / "marketing" / "work"
 CLIPS = WORK / "clips"
 OUT = ROOT / "marketing" / "scrape-report-demo.mp4"
-LIVE = "https://erenmuammer.github.io/scrape-report-demo"
+LIVE = os.environ.get("LIVE_BASE", "https://erenmuammer.github.io/scrape-report-demo")
 W, H = 1920, 1080
 
 CAPTION_JS = """(t) => {
   let c = document.getElementById('__cap');
   if (!c) {
     c = document.createElement('div'); c.id = '__cap';
-    c.style.cssText = 'position:fixed;left:50%;bottom:44px;transform:translateX(-50%);max-width:1500px;' +
-      'background:rgba(17,24,39,.92);color:#fff;font:30px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;' +
-      'padding:16px 26px;border-radius:6px;text-align:center;z-index:99999';
+    c.style.cssText = 'position:fixed;left:50%;bottom:34px;transform:translateX(-50%);max-width:1150px;' +
+      'background:rgba(17,24,39,.92);color:#fff;font:23px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;' +
+      'padding:16px 26px;border-radius:6px;text-align:center;z-index:99999;pointer-events:none';
     document.body.appendChild(c);
   }
   c.textContent = t || ''; c.style.display = t ? 'block' : 'none';
@@ -59,6 +59,9 @@ class Clip:
         self.name, self.speed = name, speed
         self.ctx = browser.new_context(viewport={"width": W, "height": H}, record_video_dir=str(CLIPS / name),
                                        record_video_size={"width": W, "height": H}, accept_downloads=True)
+        # pages are shown at 133% so text reads at video size (the title cards are drawn at full size)
+        self.ctx.add_init_script("""document.addEventListener('DOMContentLoaded', () => {
+            if (!location.pathname.includes('cover.html')) document.documentElement.style.zoom = '1.3333'; });""")
         self.page = self.ctx.new_page()
         self.t0 = time.monotonic()
         self.start = 0.0
@@ -131,11 +134,11 @@ def record():
             c = Clip(b, "03-terminal", speed=1.6)
             c.page.goto("http://127.0.0.1:8810/?title=Collecting%20from%20the%20three%20demo%20shops")
             time.sleep(0.6); c.mark()
-            c.page.evaluate("t => term.caption(t, 'top')", "Every hour: polite requests, retries with backoff, a browser only where needed.")
+            c.page.evaluate("t => term.caption(t)", "Every hour: polite requests, retries with backoff, a browser only where needed.")
             c.page.evaluate("t => term.type(t)", "python -m pricewatch collect")
             time.sleep(0.4)
             c.page.evaluate("t => term.run(t)", "python -m pricewatch collect")
-            c.page.evaluate("t => term.caption(t, 'top')", "One shop changed its layout. The broken selector is reported, not skipped.")
+            c.page.evaluate("t => term.caption(t)", "One shop changed its layout. The broken selector is reported, not skipped.")
             c.page.evaluate("t => term.type(t)", "python -m pricewatch status -n 1")
             time.sleep(0.3)
             c.page.evaluate("t => term.run(t)", "python -m pricewatch status -n 1")
