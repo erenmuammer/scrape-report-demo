@@ -28,7 +28,7 @@ fetch("../figures.json").then(r => r.json()).then(f => {
   if (mode === "end") {
     p.classList.add("end");
     p.innerHTML = `<p class="k">Competitor price watcher, demo</p>
-      <h1>Your competitors' prices,<br>checked on a schedule.</h1>
+      <h1>Your competitors' prices,<br>watched and reported.</h1>
       <p class="sub">Only data you are allowed to collect, at a pace the site can take.
       A short daily report, a dashboard, and CSV and XLSX exports.</p>
       <div class="foot">Muammer Eren. The shops, products and prices in this demo are made up.</div>`;
@@ -38,7 +38,7 @@ fetch("../figures.json").then(r => r.json()).then(f => {
     <h1>Competitor price<br>watcher</h1>
     <p class="sub">Scheduled collector, price and stock history, product matching, daily report and dashboard</p>
     <div class="figs">
-      <div class="fig"><b>${f.shops}</b><span>shops checked every hour, one of them with a browser</span></div>
+      <div class="fig"><b>${f.shops}</b><span>shops checked on every run, one of them with a browser</span></div>
       <div class="fig"><b>${f.matched}</b><span>listings matched to the catalog, ${f.wrong} wrong</span></div>
       <div class="fig"><b>${f.runs}</b><span>collection runs on GitHub Actions so far</span></div>
     </div>

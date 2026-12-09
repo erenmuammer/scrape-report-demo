@@ -134,7 +134,7 @@ def record():
             c = Clip(b, "03-terminal", speed=1.6)
             c.page.goto("http://127.0.0.1:8810/?title=Collecting%20from%20the%20three%20demo%20shops")
             time.sleep(0.6); c.mark()
-            c.page.evaluate("t => term.caption(t)", "Every hour: polite requests, retries with backoff, a browser only where needed.")
+            c.page.evaluate("t => term.caption(t)", "Each run: polite requests, retries with backoff, a browser only where needed.")
             c.page.evaluate("t => term.type(t)", "python -m pricewatch collect")
             time.sleep(0.4)
             c.page.evaluate("t => term.run(t)", "python -m pricewatch collect")

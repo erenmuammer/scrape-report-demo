@@ -10,8 +10,8 @@
 
 Everything except the cover and the title cards is a capture of the real thing:
 
-- Shops, dashboard, report and email: the live pages on GitHub Pages, after the hourly
-  schedule had run several times.
+- Shops, dashboard, report and email: the live pages on GitHub Pages, after the collector
+  had run several times on GitHub Actions.
 - Terminal shots: `tools/term.html` is a terminal-looking page; the commands typed into it
   run for real in the project folder (`tools/term_server.py`) and their output streams in as
   it's produced. They ran against the local copy of the shops, at the round where Kettlewick
