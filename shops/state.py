@@ -51,8 +51,35 @@ def quarts(l: float) -> float:
     return round(l * 1.05669 * 2) / 2
 
 
+def typo(word: str, rng: random.Random) -> str:
+    """Drops or swaps one letter, the way rushed product data entry does."""
+    i = rng.randrange(1, len(word) - 1)
+    return word[:i] + word[i + 1:] if rng.random() < 0.5 else word[:i - 1] + word[i] + word[i - 1] + word[i + 1:]
+
+
 def shop_name(shop: str, p: Product, rng: random.Random) -> tuple[str, bool]:
-    """Name a product the way this shop would, and say whether the model code is shown."""
+    """Name a product the way this shop would, and say whether the model code is shown.
+    About 6% of names get a typo in the product type, and about 3% leave the size out."""
+    name, show = _shop_name(shop, p, rng)
+    if not show:
+        r = rng.random()
+        if r < 0.06:
+            words = [w for w in p.ptype.split() if len(w) > 4]
+            if words:
+                w = rng.choice(words)
+                for variant in (w, w.lower()):
+                    if variant in name:
+                        name = name.replace(variant, typo(variant, rng), 1)
+                        break
+        elif r < 0.09:
+            for size in (p.size_label(), f"{p.size:g}cm", f"{p.size:g}l", f'{inches(p.size)}"'):
+                if size in name:
+                    name = name.replace(size, "").replace(" ,", ",").replace("  ", " ").strip(", ")
+                    break
+    return name, show
+
+
+def _shop_name(shop: str, p: Product, rng: random.Random) -> tuple[str, bool]:
     if shop == "kettlewick":
         show = rng.random() < 0.75
         name = f"{p.brand} {p.finish} {p.ptype} {p.size_label()}"

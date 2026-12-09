@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
+    inputs:
+      reset:
+        description: "Start over: new shop state and an empty database, publish the shops, collect nothing"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -45,6 +50,7 @@ jobs:
           python -m playwright install --with-deps chromium-headless-shell
 
       - name: Restore the database and the shop state
+        if: ${{ !inputs.reset }}
         uses: actions/cache/restore@v4
         with:
           path: |
@@ -61,7 +67,9 @@ jobs:
 
       - name: Collect, report, email
         run: |
-          if curl -fsS -o /dev/null "$SHOP_BASE/kettlewick/index.html"; then
+          if [ "${{ inputs.reset }}" = "true" ]; then
+            echo "Reset: publishing fresh shops, nothing collected."
+          elif curl -fsS -o /dev/null "$SHOP_BASE/kettlewick/index.html"; then
             python -m pricewatch run --trigger ${{ github.event_name }} --daily
           else
             echo "The shops are not live yet; this run only publishes them."
@@ -80,9 +88,14 @@ jobs:
           retention-days: 30
 
       - name: Change the demo shops for the next run
+        if: ${{ !inputs.reset }}
         run: |
           python -m shops.state tick
           python -m shops.build
+
+      - name: Build the shops as they are (reset)
+        if: ${{ inputs.reset }}
+        run: python -m shops.build
 
       - name: Save the database and the shop state
         if: always()
