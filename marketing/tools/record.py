@@ -220,7 +220,11 @@ def edit(target: float = 60.0):
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
                     "-t", str(target), "-c:v", "libx264", "-crf", "21", "-preset", "slow", "-pix_fmt", "yuv420p",
                     "-r", "30", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:v", "+bitexact",
-                    "-movflags", "+faststart", str(OUT)], check=True)
+                    "-movflags", "+faststart", str(WORK / "joined.mp4")], check=True)
+    # drop the encoder's info block and tags so the file carries no tool names
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(WORK / "joined.mp4"), "-c", "copy",
+                    "-bsf:v", "filter_units=remove_types=6", "-map_metadata", "-1", "-map_metadata:s:v", "-1",
+                    "-fflags", "+bitexact", "-flags:v", "+bitexact", "-movflags", "+faststart", str(OUT)], check=True)
     print(f"wrote {OUT}")
 
 

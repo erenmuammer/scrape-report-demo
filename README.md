@@ -128,7 +128,7 @@ reading a site I didn't build. Its prices are in GBP and it isn't matched to the
 - `shops/`: the made-up catalog, the shops' state and the script that changes it, the static shop builder, the Copperlane server.
 - `data/our_catalog.csv`: Fernhill's own products and prices. `data/match_overrides.csv`: manual matches.
 - `tests/`: the tests.
-- `evidence/`: logs of consecutive scheduled runs, the matching check, test output.
+- `evidence/`: logs of the runs on GitHub Actions (hourly and started by hand), the matching check, test output.
 - `marketing/`: the demo video, gallery images and cover.
 
 ## Data I collect for clients

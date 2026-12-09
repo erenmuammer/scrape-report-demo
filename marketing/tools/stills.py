@@ -40,6 +40,13 @@ def strip(path: Path):
 def main():
     IMG.mkdir(parents=True, exist_ok=True)
     serve(ROOT / "marketing", 8811)
+    # the local copy of the shops, for the terminal shot that collects from them
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from shops import copperlane
+    serve(ROOT / "site", 8801)
+    cl = ThreadingHTTPServer(("127.0.0.1", 8803), copperlane.Handler)
+    threading.Thread(target=cl.serve_forever, daemon=True).start()
     term = subprocess.Popen([str(ROOT / ".venv/bin/python"), str(HERE / "term_server.py"), "--port", "8810"])
     time.sleep(1)
     shots = []

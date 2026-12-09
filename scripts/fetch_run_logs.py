@@ -27,7 +27,7 @@ def main() -> None:
     lines = ["# Scheduled runs (GitHub Actions)", "",
              "Pulled from the workflow logs with `scripts/fetch_run_logs.py`. Times are UTC.",
              "`schedule` runs were started by the hourly cron; `workflow_dispatch` ones by hand",
-             "(the first deploy and the reset that started the history).", "",
+             "(the first deploy, the reset that started the history, and runs started while the hourly", "trigger was not yet firing). Two failed runs lost only the Pages publish step; that step", "now runs as its own job.", "",
              "| Started | Trigger | Result | Run |", "|---|---|---|---|"]
     for r in runs:
         lines.append(f"| {r['createdAt'].replace('T', ' ')[:16]} | {r['event']} | {r['conclusion']} | [{r['databaseId']}]({r['url']}) |")
