@@ -68,6 +68,17 @@ jobs:
           fi
           python -m pricewatch status -n 1 | tee -a run-log.txt
 
+      - name: Keep the email (when no mail service is set up, it is written to a file)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: run-${{ github.run_number }}
+          path: |
+            out/mail/
+            run-log.txt
+          if-no-files-found: ignore
+          retention-days: 30
+
       - name: Change the demo shops for the next run
         run: |
           python -m shops.state tick

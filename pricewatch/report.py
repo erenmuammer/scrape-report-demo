@@ -162,6 +162,10 @@ def write_report(data: dict, out_dir: Path) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "index.html").write_text(env().get_template("report.html").render(**data))
     (out_dir / "report.json").write_text(json.dumps(data, indent=1, default=str))
+    # the daily email as it will look, so it can be checked in a browser too
+    subject, html, text = render_email(data)
+    (out_dir / "email.html").write_text(html.replace("<head>", f"<head><title>{subject}</title>", 1))
+    (out_dir / "email.txt").write_text(f"Subject: {subject}\n\n{text}")
 
 
 def render_email(data: dict) -> tuple[str, str, str]:
