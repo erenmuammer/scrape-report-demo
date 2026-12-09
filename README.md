@@ -1,18 +1,18 @@
 # Competitor price watcher demo
 
-I built this to show how I set up a scheduled data collector. It watches three
-competitor shops every hour, stores every price and stock change with the value
-before and after, matches their listings to the retailer's own catalog, and
+A scheduled data collector, shown on three competitor shops I built for the
+purpose. Each run stores every price and stock change with the value before and
+after, matches their listings to the retailer's own catalog, and
 sends a short daily report. There is a dashboard with price history, filters
 and CSV/XLSX export.
 
-**This is a demo, not client work.** Fernhill Kitchen Supply (the retailer) and
+None of the businesses here exist. Fernhill Kitchen Supply (the retailer) and
 the three shops it watches (Kettlewick, Panfield, Copperlane) are made up, and so
 are their products and prices. I built the shops myself so the demo never touches
 a real company's site, and a script changes their prices, stock and listings
 between runs so the collector has real changes to find.
 
-Live, updated every hour by a GitHub Actions schedule:
+Live, published by the collector's runs on GitHub Actions:
 
 - Dashboard: https://erenmuammer.github.io/scrape-report-demo/dashboard/
 - Latest report: https://erenmuammer.github.io/scrape-report-demo/report/
@@ -32,7 +32,7 @@ Live, updated every hour by a GitHub Actions schedule:
 The collector:
 
 - waits between requests to the same site, honours `robots.txt` (including `Crawl-delay`) and `Retry-After`, and retries timeouts, 429 and 5xx with backoff, four attempts in all;
-- checks every page it reads. If a selector stops matching, the report says which one, on how many cards and pages. Nothing is skipped quietly. A missing price never counts as a price change, and when any page of a shop failed, items missing from that shop are not reported as removed;
+- checks every page it reads. If a selector stops matching, the report says which one, on how many cards and pages. A missing price never counts as a price change, and when any page of a shop failed, items missing from that shop are not reported as removed;
 - stores everything in SQLite: runs, checks per shop, problems, listings, one observation per listing per run, and every change with before and after;
 - matches competitor listings to our catalog with rules I can explain to a client (below), and lists what it couldn't place for review;
 - writes the report as a web page and as an email (HTML and plain text), and rebuilds the dashboard.
@@ -105,7 +105,8 @@ run artifact in GitHub Actions and the latest one is published at `/report/email
 
 ### The schedule
 
-`.github/workflows/watch.yml` runs at 17 minutes past every hour. Each run restores the database from the Actions
+`.github/workflows/watch.yml` is scheduled for 17 minutes past every hour and can also be started by hand. GitHub
+doesn't guarantee scheduled runs on small repositories, so the Actions tab shows when it actually ran. Each run restores the database from the Actions
 cache, collects from the live shops, builds the report and the dashboard, sends the email when due, changes the demo
 shops for the next round and publishes everything to GitHub Pages. On a client's server the same thing is one cron
 line:
@@ -121,14 +122,14 @@ made for scraping practice (`toscrape.com` describes it as a fictional bookstore
 `robots.txt` when I checked. It's off by default; `SOURCES_EXTRA_BOOKS=1` turns it on. It shows the same collector
 reading a site I didn't build. Its prices are in GBP and it isn't matched to the catalog.
 
-## Where things are
+## What's in the repo
 
 - `pricewatch/`: the collector. `fetch.py` (polite HTTP), `parse.py` (selectors and checks), `sources.py` (HTTP and browser walkers), `changes.py` (change rules), `matching.py` (matching rules), `collector.py` (one run), `report.py`, `dashboard.py`, `mailer.py`, `templates/`.
 - `sources.yaml`: what to watch and the selectors for each shop.
 - `shops/`: the made-up catalog, the shops' state and the script that changes it, the static shop builder, the Copperlane server.
 - `data/our_catalog.csv`: Fernhill's own products and prices. `data/match_overrides.csv`: manual matches.
 - `tests/`: the tests.
-- `evidence/`: logs of the runs on GitHub Actions (hourly and started by hand), the matching check, test output.
+- `evidence/`: logs of the runs on GitHub Actions, the matching check, test output.
 - `marketing/`: the demo video, gallery images and cover.
 
 ## Data I collect for clients
