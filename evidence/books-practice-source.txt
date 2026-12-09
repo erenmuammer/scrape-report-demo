@@ -1,0 +1,14 @@
+Practice source check, 9 December 2026
+
+Site: https://books.toscrape.com (part of toscrape.com, a sandbox built for scraping practice).
+robots.txt: https://books.toscrape.com/robots.txt returned HTTP 404 (nothing disallowed).
+
+$ SOURCES_EXTRA_BOOKS=1 python -m pricewatch collect --only books
+run started, 1 sources
+  source=books  status=ok  items=11  baseline=True
+run 1 finished: ok (shop round None)
+
+One page (Travel category), 1 request, 11 books stored. First rows from the database:
+("It's Only the Himalayas", 4517 pence, in stock)
+("Full Moon over Noah's Ark: An Odyssey to Mount Ararat and Beyond", 4943 pence, in stock)
+("See America: A Celebration of Our National Parks & Treasured Sites", 4887 pence, in stock)
