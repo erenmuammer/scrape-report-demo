@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>cover</title>
+<style>
+:root{--blue:#2b4fce;--yellow:#fde047}
+html,body{margin:0;background:var(--blue);color:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+.page{box-sizing:border-box;position:relative;overflow:hidden}
+.k{font-size:34px;opacity:.92;margin:0}
+h1{font-size:108px;line-height:1.02;margin:18px 0 0;font-weight:700;letter-spacing:-1px}
+.sub{font-size:36px;line-height:1.3;margin:26px 0 0;opacity:.95;max-width:1250px}
+.figs{display:flex;gap:80px;margin-top:84px}
+.fig b{display:block;color:var(--yellow);font-size:132px;line-height:.95;font-weight:700}
+.fig span{display:block;font-size:29px;line-height:1.3;margin-top:14px;max-width:360px}
+.foot{position:absolute;left:var(--pad);right:var(--pad);bottom:70px;border-top:1px solid rgba(255,255,255,.45);padding-top:22px;font-size:25px;opacity:.92}
+.end h1{font-size:84px}
+.end .sub{font-size:34px}
+</style></head>
+<body>
+<div class="page" id="p"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const mode = q.has("end") ? "end" : q.has("video") ? "video" : "cover";
+const [W, H, pad, top] = mode === "cover" ? [1600, 1200, 120, 150] : [1920, 1080, 150, 130];
+const p = document.getElementById("p");
+p.style.width = W + "px"; p.style.height = H + "px"; p.style.padding = top + "px " + pad + "px";
+p.style.setProperty("--pad", pad + "px");
+fetch("figures.json").then(r => r.json()).then(f => {
+  if (mode === "end") {
+    p.classList.add("end");
+    p.innerHTML = `<p class="k">Competitor price watcher, demo</p>
+      <h1>Your competitors' prices,<br>checked on a schedule.</h1>
+      <p class="sub">Only data you are allowed to collect, at a pace the site can take.
+      Report, dashboard and exports in the format you already use.</p>
+      <div class="foot">Muammer Eren. The shops, products and prices in this demo are made up.</div>`;
+    return;
+  }
+  p.innerHTML = `<p class="k">Data collection demo</p>
+    <h1>Competitor price<br>watcher</h1>
+    <p class="sub">Scheduled collector, price and stock history, product matching, daily report and dashboard</p>
+    <div class="figs">
+      <div class="fig"><b>${f.shops}</b><span>shops checked every hour, one of them with a browser</span></div>
+      <div class="fig"><b>${f.matched}</b><span>listings matched to the catalog, ${f.wrong} wrong</span></div>
+      <div class="fig"><b>${f.runs}</b><span>scheduled runs logged so far</span></div>
+    </div>
+    <div class="foot">Demo with made-up shops, products and prices. Built and tested by Muammer Eren.</div>`;
+});
+</script>
+</body></html>

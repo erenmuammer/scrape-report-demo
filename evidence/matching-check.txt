@@ -1,0 +1,11 @@
+$ python scripts/check_matching.py
+Shop state round 3, 235 products in our catalog
+
+shop        listings should match  matched  wrong  missed   rules used
+kettlewick       222          206      203      0       3   model 142, brand+type+size 58, close name 3
+panfield         212          196      195      0       1   model 165, brand+type+size 29, close name 1
+copperlane       190          175      170      0       5   model 102, brand+type+size 68
+all              624          577      568      0       9
+
+'should match' counts listings of products we sell. 'missed' ones end up in the review list,
+along with the listings of products we don't sell.

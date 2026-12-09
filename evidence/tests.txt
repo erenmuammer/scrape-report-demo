@@ -1,0 +1,34 @@
+$ python -m pytest -v
+============================= test session starts ==============================
+platform darwin -- Python 3.12.11, pytest-9.2.0, pluggy-1.7.0 -- ~/Documents/upwork-demos/scrape-report-demo/.venv/bin/python
+rootdir: ~/Documents/upwork-demos/scrape-report-demo
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 23 items
+
+tests/test_changes.py::test_price_and_stock_moves PASSED                 [  4%]
+tests/test_changes.py::test_new_and_removed PASSED                       [  8%]
+tests/test_changes.py::test_incomplete_crawl_never_reports_removals PASSED [ 13%]
+tests/test_changes.py::test_missing_price_is_not_a_change PASSED         [ 17%]
+tests/test_changes.py::test_first_run_is_a_baseline PASSED               [ 21%]
+tests/test_fetch_and_store.py::test_retries_then_succeeds_and_honours_retry_after PASSED [ 26%]
+tests/test_fetch_and_store.py::test_gives_up_after_max_attempts PASSED   [ 30%]
+tests/test_fetch_and_store.py::test_robots_disallow_is_respected PASSED  [ 34%]
+tests/test_fetch_and_store.py::test_store_records_history_and_skips_removals_on_partial_runs PASSED [ 39%]
+tests/test_matching.py::test_model_code_wins PASSED                      [ 43%]
+tests/test_matching.py::test_brand_type_size_with_unit_conversion PASSED [ 47%]
+tests/test_matching.py::test_wrong_finish_is_not_matched PASSED          [ 52%]
+tests/test_matching.py::test_vague_names_go_to_review PASSED             [ 56%]
+tests/test_matching.py::test_override_wins PASSED                        [ 60%]
+tests/test_matching.py::test_sizes_in PASSED                             [ 65%]
+tests/test_matching.py::test_against_ground_truth PASSED                 [ 69%]
+tests/test_parse.py::test_price_formats PASSED                           [ 73%]
+tests/test_parse.py::test_stock_phrases PASSED                           [ 78%]
+tests/test_parse.py::test_model_codes PASSED                             [ 82%]
+tests/test_parse.py::test_classic_page PASSED                            [ 86%]
+tests/test_parse.py::test_layout_change_is_reported_not_skipped PASSED   [ 91%]
+tests/test_parse.py::test_page_without_cards_is_an_issue PASSED          [ 95%]
+tests/test_parse.py::test_updated_selectors_read_the_redesign PASSED     [100%]
+
+============================== 23 passed in 0.54s ==============================

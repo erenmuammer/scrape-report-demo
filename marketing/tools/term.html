@@ -1,0 +1,59 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>terminal</title>
+<style>
+html,body{margin:0;height:100%;background:#0b1220}
+body{display:flex;flex-direction:column;font:21px/1.5 "SF Mono",Menlo,Consolas,monospace;color:#e4e4e7}
+.bar{background:#1c2536;color:#cbd5e1;font:17px "Helvetica Neue",Helvetica,Arial,sans-serif;padding:14px 24px}
+#out{flex:1;overflow:hidden;padding:20px 28px;white-space:pre-wrap}
+.cmd{color:#93c5fd}.ok{color:#4ade80}.bad{color:#f87171}.head{color:#67e8f9;font-weight:bold}.dim{color:#94a3b8}
+.cursor{display:inline-block;width:11px;height:22px;background:#e4e4e7;vertical-align:-4px;animation:b 1s step-end infinite}
+@keyframes b{50%{opacity:0}}
+#cap{position:fixed;left:50%;bottom:44px;transform:translateX(-50%);max-width:1500px;background:rgba(17,24,39,.92);color:#fff;
+ font:30px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;padding:16px 26px;border-radius:6px;display:none;text-align:center}
+#cap.top{bottom:auto;top:84px}
+</style></head>
+<body>
+<div class="bar" id="title">Fernhill price watcher, demo with made-up shops</div>
+<div id="out"></div>
+<div id="cap"></div>
+<script>
+const out = document.getElementById("out");
+const t = new URLSearchParams(location.search).get("title");
+if (t) document.getElementById("title").textContent = t;
+function esc(s) { return s.replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c])); }
+// colour the real output a little so it reads at video size
+function paint(line) {
+  let h = esc(line);
+  if (/^\s*!/.test(line) || /HTTP 5\d\d|matched nothing|failed\b/.test(line)) return `<span class="bad">${h}</span>`;
+  if (/^run\s+\d+|^== |finished:/.test(line)) return `<span class="head">${h}</span>`;
+  h = h.replace(/\b(ok)\b/g, '<span class="ok">$1</span>').replace(/\b(partial)\b/g, '<span class="bad">$1</span>');
+  h = h.replace(/(price_down=\d+|price_up=\d+|sold_out=\d+|new=\d+|removed=\d+|back_in_stock=\d+)/g, '<span class="ok">$1</span>');
+  return h;
+}
+let cursor;
+function prompt() { cursor = document.createElement("span"); out.insertAdjacentHTML("beforeend", '<span class="dim">$ </span>'); out.appendChild(cursor); cursor.className = "cursor"; }
+prompt();
+window.term = {
+  async type(text) {
+    cursor.remove();
+    const span = document.createElement("span"); span.className = "cmd"; out.appendChild(span);
+    out.appendChild(cursor);
+    for (const ch of text) { span.textContent += ch; await new Promise(r => setTimeout(r, ch === " " ? 90 + Math.random() * 80 : 35 + Math.random() * 55)); }
+  },
+  async run(cmd) {
+    cursor.remove(); out.insertAdjacentHTML("beforeend", "\n");
+    const r = await fetch("/run", {method: "POST", body: cmd});
+    const reader = r.body.getReader(); const dec = new TextDecoder(); let buf = "";
+    for (;;) {
+      const {done, value} = await reader.read(); if (done) break;
+      buf += dec.decode(value, {stream: true});
+      let i; while ((i = buf.indexOf("\n")) >= 0) { out.insertAdjacentHTML("beforeend", paint(buf.slice(0, i)) + "\n"); buf = buf.slice(i + 1); out.scrollTop = out.scrollHeight; }
+    }
+    if (buf) out.insertAdjacentHTML("beforeend", paint(buf) + "\n");
+    prompt(); out.scrollTop = out.scrollHeight;
+  },
+  clear() { out.innerHTML = ""; prompt(); },
+  caption(text, where) { const c = document.getElementById("cap"); c.textContent = text || ""; c.className = where || ""; c.style.display = text ? "block" : "none"; },
+};
+</script>
+</body></html>
