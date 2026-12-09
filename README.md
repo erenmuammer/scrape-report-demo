@@ -105,7 +105,7 @@ run artifact in GitHub Actions and the latest one is published at `/report/email
 
 ### The schedule
 
-`.github/workflows/watch.yml` is scheduled for 17 minutes past every hour and can also be started by hand. GitHub
+`.github/workflows/watch.yml` is scheduled for 41 minutes past every hour and can also be started by hand. GitHub
 doesn't guarantee scheduled runs on small repositories, so the Actions tab shows when it actually ran. Each run restores the database from the Actions
 cache, collects from the live shops, builds the report and the dashboard, sends the email when due, changes the demo
 shops for the next round and publishes everything to GitHub Pages. On a client's server the same thing is one cron
