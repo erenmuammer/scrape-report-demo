@@ -26,9 +26,6 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     env:
       SHOP_BASE: https://erenmuammer.github.io/scrape-report-demo
       COPPERLANE_BASE: http://127.0.0.1:8803
@@ -110,5 +107,14 @@ jobs:
         with:
           path: site
 
+  # Publishing is its own job so the uploaded site is visible to it, and so a failed
+  # publish can be re-run without collecting again.
+  publish:
+    needs: run
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4
