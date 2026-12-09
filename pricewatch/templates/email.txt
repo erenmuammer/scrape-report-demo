@@ -1,0 +1,15 @@
+Competitor prices, {{ date }} (Fernhill Kitchen Supply demo)
+{{ window_start }} to {{ window_end }}
+
+{% for s in summary %}{{ s }}
+{% endfor %}
+{% for key, title in [("price_down", "Went down"), ("price_up", "Went up"), ("sold_out", "Sold out"), ("new", "New listings"), ("removed", "Removed")] %}{% set rows = sections[key] %}{% if rows %}
+{{ title }} ({{ rows|length }})
+{% for r in rows[:10] %}  {{ r.shop }}: {{ r.listing }}  {% if key.startswith("price") %}{{ r.before }} -> {{ r.after }} ({{ r.pct|pctfmt }}){% else %}{{ r.after or r.before }}{% endif %}
+{% endfor %}{% if rows|length > 10 %}  and {{ rows|length - 10 }} more
+{% endif %}{% endif %}{% endfor %}
+Checks
+{% for c in checks %}  {{ c.shop }}: {{ c.status }}, {{ c['items'] }} listings, {{ c.pages_ok }} pages{% if c.pages_failed %}, {{ c.pages_failed }} failed{% endif %}
+{% endfor %}{% for i in issues %}  ! {{ i.shop }} ({{ i.when }}): {{ i.detail }}
+{% endfor %}
+Dashboard: {{ dashboard_url }}

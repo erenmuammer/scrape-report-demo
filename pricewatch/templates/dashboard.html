@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Competitor price dashboard</title>
+<style>
+:root{--blue:#2b4fce;--yellow:#fde047;--ink:#14161c;--muted:#5b6170;--rule:#e2e5ec;--soft:#f5f6f9;--bad:#b42318;
+ --s1:#2b4fce;--s2:#c2410c;--s3:#0a8f6a}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:14px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif}
+header{background:var(--blue);color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header .wrap{padding-top:22px;padding-bottom:20px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 40px}
+header h1{margin:0;font-size:26px;line-height:1.15}
+header p{margin:4px 0 0;font-size:13px;opacity:.9}
+.figs{display:flex;gap:30px;margin-left:auto}
+.fig b{display:block;color:var(--yellow);font-size:32px;line-height:1}
+.fig span{font-size:12px}
+nav.tabs{border-bottom:1px solid var(--rule)}
+nav.tabs .wrap{display:flex;gap:26px}
+nav.tabs button{font:inherit;font-size:15px;background:none;border:0;padding:14px 0 11px;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent}
+nav.tabs button.on{color:var(--ink);border-bottom-color:var(--blue);font-weight:600}
+main{padding:18px 0 60px}
+.filters{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:14px}
+.filters input[type=search],.filters select{font:inherit;padding:7px 9px;border:1px solid #c9ced9;border-radius:4px;background:#fff;color:var(--ink)}
+.filters input[type=search]{width:230px}
+.filters label{display:flex;gap:6px;align-items:center;color:var(--muted)}
+.filters .spacer{flex:1}
+.btn{font:inherit;padding:7px 12px;border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:4px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--blue);color:#fff}
+.count{color:var(--muted);font-size:13px}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--ink);padding:6px 10px 6px 0;font-size:13px;white-space:nowrap;cursor:pointer;user-select:none}
+td{border-bottom:1px solid var(--rule);padding:7px 10px 7px 0;vertical-align:top}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.row{cursor:pointer}
+tr.row:hover td{background:var(--soft)}
+tr.sel td{background:#eef2ff}
+.out{color:var(--bad);font-size:12px;display:block}
+.low{color:var(--blue);font-weight:600}
+.muted{color:var(--muted)}
+.scroll{max-height:560px;overflow:auto;border-top:1px solid var(--rule)}
+.scroll thead th{position:sticky;top:0;background:#fff}
+#detail{border:1px solid var(--rule);padding:16px 18px 10px;margin-bottom:18px;display:none}
+#detail h2{margin:0;font-size:18px}
+#detail .meta{color:var(--muted);font-size:13px;margin:3px 0 10px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin:4px 0 6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.legend i.ours{background:none;border-top:2px dashed var(--ink);height:0}
+svg text{font:12px "Helvetica Neue",Helvetica,Arial,sans-serif;fill:var(--muted)}
+#tip{position:fixed;pointer-events:none;background:#fff;border:1px solid #c9ced9;border-radius:4px;padding:8px 10px;font-size:12px;box-shadow:0 2px 8px rgba(20,22,28,.12);display:none;z-index:5;min-width:170px}
+#tip b{display:block;margin-bottom:4px}
+#tip div{display:flex;justify-content:space-between;gap:14px}
+.issue{color:var(--bad)}
+.pill-ok{color:#1d6b3a}.pill-partial,.pill-failed{color:var(--bad);font-weight:600}
+.note{color:var(--muted);font-size:13px;margin:0 0 12px;max-width:820px}
+footer{color:var(--muted);font-size:12px;padding:10px 0 30px;border-top:1px solid var(--rule)}
+@media (max-width:760px){.figs{margin-left:0;gap:18px}.fig b{font-size:24px}.hide-sm{display:none}.filters input[type=search]{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div><h1>Competitor prices</h1><p>Fernhill Kitchen Supply, demo with made-up shops. <span id="updated"></span></p></div>
+  <div class="figs" id="figs"></div>
+</div></header>
+<nav class="tabs"><div class="wrap">
+  <button data-tab="products" class="on">Products</button>
+  <button data-tab="changes">Changes</button>
+  <button data-tab="review">Needs review</button>
+  <button data-tab="runs">Runs</button>
+</div></nav>
+<main><div class="wrap">
+
+<section id="tab-products">
+  <div id="detail"></div>
+  <div class="filters">
+    <input type="search" id="q" placeholder="Search product, SKU or model">
+    <select id="f-brand"><option value="">All brands</option></select>
+    <select id="f-cat"><option value="">All categories</option></select>
+    <select id="f-shop"><option value="">Any shop</option></select>
+    <label><input type="checkbox" id="f-cheaper"> cheaper elsewhere</label>
+    <label><input type="checkbox" id="f-changed"> changed in 24 h</label>
+    <span class="spacer"></span>
+    <span class="count" id="p-count"></span>
+    <button class="btn" id="csv-products">Export CSV</button>
+    <a class="btn" href="prices.xlsx" download>Download XLSX</a>
+  </div>
+  <div class="scroll"><table id="t-products"></table></div>
+</section>
+
+<section id="tab-changes" hidden>
+  <div class="filters">
+    <input type="search" id="cq" placeholder="Search listing or SKU">
+    <select id="c-kind"><option value="">All changes</option></select>
+    <select id="c-shop"><option value="">All shops</option></select>
+    <select id="c-run"><option value="">All runs</option></select>
+    <span class="spacer"></span>
+    <span class="count" id="c-count"></span>
+    <button class="btn" id="csv-changes">Export CSV</button>
+  </div>
+  <div class="scroll"><table id="t-changes"></table></div>
+</section>
+
+<section id="tab-review" hidden>
+  <p class="note">Competitor listings the matching rules could not place, and matches made only on name similarity.
+    To settle one, add a line to <code>data/match_overrides.csv</code> (shop, key, our SKU; leave the SKU empty to ignore the listing).
+    <span id="rule-counts"></span></p>
+  <div class="filters"><span class="spacer"></span><span class="count" id="r-count"></span><button class="btn" id="csv-review">Export CSV</button></div>
+  <div class="scroll"><table id="t-review"></table></div>
+</section>
+
+<section id="tab-runs" hidden>
+  <p class="note">Every run, newest first, with what each check read and anything that went wrong.</p>
+  <div id="runs"></div>
+</section>
+
+</div></main>
+<footer><div class="wrap">Every value here comes from the collector's SQLite database. Kettlewick, Panfield, Copperlane and Fernhill are made-up demo businesses.</div></footer>
+<div id="tip"></div>
+<script id="data" type="application/json">{{ data_json }}</script>
+<script>
+const D = JSON.parse(document.getElementById("data").textContent);
+const SHOPS = Object.keys(D.shops);
+const COLOR = {kettlewick: "var(--s1)", panfield: "var(--s2)", copperlane: "var(--s3)"};
+const KIND = {price_up: "Price up", price_down: "Price down", sold_out: "Sold out", back_in_stock: "Back in stock", new: "New listing", removed: "Removed"};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money = v => v == null ? "" : "$" + v.toFixed(2);
+const fmtTime = iso => { const d = new Date(iso); return d.toLocaleString(undefined, {month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"}); };
+
+// header figures
+const last = D.runs[0];
+const changed24 = D.changes.filter(c => Date.now() - new Date(c.when) < 864e5).length;
+$("#updated").textContent = last ? "Last run " + fmtTime(last.started_at) + ", " + last.status + "." : "";
+$("#figs").innerHTML = [
+  [D.products.filter(p => Object.keys(p.shops).length).length, "products matched"],
+  [D.products.filter(p => p.gap != null && p.gap < 0).length, "cheaper elsewhere"],
+  [changed24, "changes in 24 h"],
+  [D.runs.length, "runs recorded"],
+].map(([n, l]) => `<div class="fig"><b>${n}</b><span>${l}</span></div>`).join("");
+
+// tabs
+document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav.tabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("main section").forEach(s => s.hidden = s.id !== "tab-" + b.dataset.tab);
+  try { localStorage.setItem("tab", b.dataset.tab); } catch (e) {}
+});
+try { const t = localStorage.getItem("tab"); if (t) document.querySelector(`nav.tabs button[data-tab="${t}"]`)?.click(); } catch (e) {}
+
+function fill(sel, values, label = v => v) {
+  for (const v of values) sel.insertAdjacentHTML("beforeend", `<option value="${esc(v)}">${esc(label(v))}</option>`);
+}
+fill($("#f-brand"), [...new Set(D.products.map(p => p.brand))].sort());
+fill($("#f-cat"), [...new Set(D.products.map(p => p.category))].sort());
+fill($("#f-shop"), SHOPS, s => "Sold at " + D.shops[s]);
+fill($("#c-kind"), Object.keys(KIND), k => KIND[k]);
+fill($("#c-shop"), SHOPS.map(s => D.shops[s]));
+fill($("#c-run"), D.runs.map(r => r.id), id => "Run " + id + ", " + fmtTime(D.runs.find(r => r.id === id).started_at));
+
+function csv(name, header, rows) {
+  const q = v => { const s = String(v ?? ""); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const text = [header, ...rows].map(r => r.map(q).join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], {type: "text/csv"}));
+  a.download = name;
+  a.click();
+}
+
+// ---------------------------------------------------------------- products
+let sortKey = "sku", sortDir = 1, selected = null;
+function filteredProducts() {
+  const q = $("#q").value.toLowerCase(), brand = $("#f-brand").value, cat = $("#f-cat").value, shop = $("#f-shop").value;
+  const cheaper = $("#f-cheaper").checked, changed = $("#f-changed").checked;
+  return D.products.filter(p =>
+    (!q || (p.label + " " + p.sku + " " + p.model).toLowerCase().includes(q)) &&
+    (!brand || p.brand === brand) && (!cat || p.category === cat) && (!shop || p.shops[shop]) &&
+    (!cheaper || (p.gap != null && p.gap < 0)) && (!changed || p.changed));
+}
+function sortVal(p, k) {
+  if (SHOPS.includes(k)) return p.shops[k]?.price ?? Infinity;
+  return p[k] ?? Infinity;
+}
+function drawProducts() {
+  const rows = filteredProducts().sort((a, b) => {
+    const x = sortVal(a, sortKey), y = sortVal(b, sortKey);
+    return (x < y ? -1 : x > y ? 1 : 0) * sortDir;
+  });
+  $("#p-count").textContent = rows.length + " of " + D.products.length + " products";
+  const head = [["sku", "Our SKU"], ["label", "Product"], ["ours", "Our price", "num"],
+    ...SHOPS.map(s => [s, D.shops[s], "num"]), ["gap", "Cheapest vs ours", "num"]];
+  $("#t-products").innerHTML = "<thead><tr>" + head.map(([k, l, c]) =>
+    `<th data-k="${k}" class="${c || ""}">${l}${sortKey === k ? (sortDir > 0 ? " ↑" : " ↓") : ""}</th>`).join("") + "</tr></thead><tbody>" +
+    rows.map(p => `<tr class="row${p.sku === selected ? " sel" : ""}" data-sku="${p.sku}"><td>${p.sku}</td><td>${esc(p.label)}</td>
+      <td class="num">${money(p.ours)}</td>` +
+      SHOPS.map(s => { const v = p.shops[s]; if (!v) return '<td class="num muted">-</td>';
+        return `<td class="num${v.price < p.ours ? " low" : ""}">${money(v.price)}${v.in_stock === 0 ? '<span class="out">sold out</span>' : ""}</td>`; }).join("") +
+      `<td class="num">${p.gap == null ? "" : (p.gap > 0 ? "+" : "") + p.gap.toFixed(1) + "%"}</td></tr>`).join("") + "</tbody>";
+  document.querySelectorAll("#t-products th").forEach(th => th.onclick = () => {
+    sortDir = sortKey === th.dataset.k ? -sortDir : 1; sortKey = th.dataset.k; drawProducts(); });
+  document.querySelectorAll("#t-products tr.row").forEach(tr => tr.onclick = () => { selected = tr.dataset.sku; showDetail(); drawProducts(); });
+}
+["#q", "#f-brand", "#f-cat", "#f-shop", "#f-cheaper", "#f-changed"].forEach(s => $(s).addEventListener("input", drawProducts));
+$("#csv-products").onclick = () => csv("prices-filtered.csv", ["our_sku", "product", "our_price", ...SHOPS.map(s => D.shops[s]), "cheapest_vs_ours_pct"],
+  filteredProducts().map(p => [p.sku, p.label, p.ours.toFixed(2), ...SHOPS.map(s => p.shops[s]?.price?.toFixed(2) ?? ""), p.gap ?? ""]));
+
+// price history chart: stepped lines per shop, our price dashed, crosshair tooltip
+function showDetail() {
+  const p = D.products.find(x => x.sku === selected);
+  const box = $("#detail");
+  if (!p) { box.style.display = "none"; return; }
+  box.style.display = "block";
+  const series = SHOPS.filter(s => (p.history[s] || []).length).map(s => ({s, pts: p.history[s].map(([t, v, st]) => [new Date(t).getTime(), v, st])}));
+  const all = series.flatMap(x => x.pts);
+  const W = Math.min(1180, box.clientWidth - 36), H = 260, m = {l: 54, r: 110, t: 12, b: 28};
+  const names = SHOPS.filter(s => p.shops[s]).map(s => `${D.shops[s]}: "${esc(p.shops[s].name)}" (${esc((p.shops[s].rule || "").split(":")[0])})`);
+  let svg = "";
+  if (all.length) {
+    const lastRun = D.runs.length ? new Date(D.runs[0].started_at).getTime() : 0;
+    const t0 = Math.min(...all.map(a => a[0])), t1 = Math.max(...all.map(a => a[0]), lastRun, t0 + 6e4);
+    const vals = all.map(a => a[1]).concat([p.ours]);
+    let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.15 || hi * 0.05; lo -= pad; hi += pad;
+    const x = t => m.l + (t - t0) / (t1 - t0) * (W - m.l - m.r), y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+    const ticks = 4;
+    for (let i = 0; i <= ticks; i++) { const v = lo + (hi - lo) * i / ticks;
+      svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#eceef3"/><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">$${v.toFixed(0)}</text>`; }
+    for (let i = 0; i <= 4; i++) { const t = t0 + (t1 - t0) * i / 4;
+      svg += `<text x="${x(t)}" y="${H - 8}" text-anchor="${i === 0 ? "start" : i === 4 ? "end" : "middle"}">${fmtTime(new Date(t).toISOString())}</text>`; }
+    svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(p.ours)}" y2="${y(p.ours)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+    svg += `<text x="${W - m.r + 6}" y="${y(p.ours) + 4}" style="fill:var(--ink)">Ours ${money(p.ours)}</text>`;
+    const labels = [];
+    for (const {s, pts} of series) {
+      let d = "";
+      pts.forEach(([t, v], i) => { d += i === 0 ? `M${x(t)},${y(v)}` : `H${x(t)}V${y(v)}`; });
+      d += `H${x(t1)}`;
+      svg += `<path d="${d}" fill="none" stroke="${COLOR[s]}" stroke-width="2" stroke-linejoin="round"/>`;
+      for (const [t, v, st] of pts) if (st === 0) svg += `<circle cx="${x(t)}" cy="${y(v)}" r="4" fill="#fff" stroke="${COLOR[s]}" stroke-width="2"><title>sold out</title></circle>`;
+      labels.push({s, y: y(pts[pts.length - 1][1]), v: pts[pts.length - 1][1]});
+    }
+    labels.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 14) labels[i].y = labels[i - 1].y + 14;
+    for (const l of labels) svg += `<text x="${W - m.r + 6}" y="${l.y + 4}" style="fill:var(--ink)">${D.shops[l.s]} ${money(l.v)}</text>`;
+    svg += `<line id="xh" y1="${m.t}" y2="${H - m.b}" stroke="#9aa1b0" visibility="hidden"/><rect id="hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/>`;
+    box.dataset.t0 = t0; box.dataset.t1 = t1; box._geom = {x, t0, t1, m, W, series};
+  }
+  box.innerHTML = `<h2>${esc(p.label)}</h2><div class="meta">${p.sku}, model ${p.model}, our price ${money(p.ours)}. ${names.join("; ") || "No competitor sells this one."}</div>
+    <div class="legend">${series.map(({s}) => `<span><i style="background:${COLOR[s]}"></i>${D.shops[s]}</span>`).join("")}<span><i class="ours"></i>Our price</span><span class="muted">Open circle: sold out at that point</span></div>
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Price history for ${esc(p.label)}">${svg}</svg>`;
+  const hit = box.querySelector("#hit"), xh = box.querySelector("#xh"), tip = $("#tip");
+  if (!hit) return;
+  const g = box._geom;
+  hit.onmousemove = e => {
+    const r = hit.getBoundingClientRect(), t = g.t0 + (e.clientX - r.left) / r.width * (g.t1 - g.t0);
+    xh.setAttribute("x1", g.x(t)); xh.setAttribute("x2", g.x(t)); xh.setAttribute("visibility", "visible");
+    const rows = g.series.map(({s, pts}) => { let cur = null; for (const pt of pts) if (pt[0] <= t) cur = pt; return cur && [s, cur]; }).filter(Boolean);
+    tip.innerHTML = `<b>${fmtTime(new Date(t).toISOString())}</b>` + rows.map(([s, pt]) =>
+      `<div><span><i style="display:inline-block;width:10px;height:3px;background:${COLOR[s]};vertical-align:middle;margin-right:5px"></i>${D.shops[s]}</span><span>${money(pt[1])}${pt[2] === 0 ? " sold out" : ""}</span></div>`).join("") +
+      `<div><span>Ours</span><span>${money(p.ours)}</span></div>`;
+    tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 14, innerWidth - 220) + "px"; tip.style.top = e.clientY + 14 + "px";
+  };
+  hit.onmouseleave = () => { tip.style.display = "none"; xh.setAttribute("visibility", "hidden"); };
+}
+
+// ---------------------------------------------------------------- changes
+function filteredChanges() {
+  const q = $("#cq").value.toLowerCase(), kind = $("#c-kind").value, shop = $("#c-shop").value, run = $("#c-run").value;
+  return D.changes.filter(c => (!q || (c.listing + " " + c.sku).toLowerCase().includes(q)) && (!kind || c.kind === kind) &&
+    (!shop || c.shop === shop) && (!run || String(c.run) === run));
+}
+function drawChanges() {
+  const rows = filteredChanges();
+  $("#c-count").textContent = rows.length + " changes";
+  $("#t-changes").innerHTML = `<thead><tr><th>When</th><th>Shop</th><th>Change</th><th>Listing</th><th class="hide-sm">Our SKU</th><th class="num">Before</th><th class="num">After</th></tr></thead><tbody>` +
+    rows.slice(0, 1500).map(c => `<tr><td class="muted">${fmtTime(c.when)}</td><td>${c.shop}</td><td>${KIND[c.kind]}</td><td>${esc(c.listing)}</td>
+      <td class="hide-sm">${c.sku}</td><td class="num">${c.kind.startsWith("price") || c.kind === "removed" ? money(+c.before || null) : esc(c.before)}</td>
+      <td class="num">${c.kind.startsWith("price") || c.kind === "new" ? money(+c.after || null) : esc(c.after)}</td></tr>`).join("") + "</tbody>";
+}
+["#cq", "#c-kind", "#c-shop", "#c-run"].forEach(s => $(s).addEventListener("input", drawChanges));
+$("#csv-changes").onclick = () => csv("changes-filtered.csv", ["time_utc", "run", "shop", "change", "listing", "our_sku", "before", "after"],
+  filteredChanges().map(c => [c.when, c.run, c.shop, c.kind, c.listing, c.sku, c.before, c.after]));
+
+// ---------------------------------------------------------------- review
+function drawReview() {
+  $("#r-count").textContent = D.review.length + " listings";
+  $("#rule-counts").textContent = "Active competitor listings by rule: " + Object.entries(D.rule_counts).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(", ") + ".";
+  $("#t-review").innerHTML = `<thead><tr><th>Shop</th><th>Key</th><th>Listing</th><th>Status</th><th>Suggested</th><th>Why</th></tr></thead><tbody>` +
+    D.review.map(r => `<tr><td>${r.shop}</td><td class="muted">${esc(r.key)}</td><td>${esc(r.listing)}</td><td>${r.status}</td><td>${r.suggested}</td><td class="muted">${esc(r.rule)}</td></tr>`).join("") + "</tbody>";
+}
+$("#csv-review").onclick = () => csv("needs-review.csv", ["shop", "key", "listing", "status", "suggested_sku", "why"],
+  D.review.map(r => [r.shop, r.key, r.listing, r.status, r.suggested, r.rule]));
+
+// ---------------------------------------------------------------- runs
+function drawRuns() {
+  $("#runs").innerHTML = `<table><thead><tr><th>Run</th><th>Started</th><th>Trigger</th><th>Result</th><th class="num">Changes</th><th>Checks</th><th>Problems</th></tr></thead><tbody>` +
+    D.runs.map(r => `<tr><td>${r.id}</td><td>${fmtTime(r.started_at)}</td><td>${r.trigger}</td><td class="pill-${r.status}">${r.status}</td><td class="num">${r.changes}</td>
+      <td>${r.checks.map(c => `${c.shop} <span class="pill-${c.status}">${c.status}</span> <span class="muted">${c.items} items, ${c.retries} retries</span>`).join("<br>")}</td>
+      <td>${r.issues.map(i => `<span class="issue">${i.shop}: ${esc(i.detail)}</span>`).join("<br>") || '<span class="muted">none</span>'}</td></tr>`).join("") + "</tbody></table>";
+}
+
+drawProducts(); drawChanges(); drawReview(); drawRuns();
+// open the product with the most recent price change, so the chart is never empty
+const firstChanged = D.changes.find(c => c.kind.startsWith("price") && c.sku);
+if (firstChanged) { selected = firstChanged.sku; showDetail(); drawProducts(); }
+addEventListener("resize", () => selected && showDetail());
+</script>
+</body>
+</html>

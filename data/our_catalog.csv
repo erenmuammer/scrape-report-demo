@@ -1,0 +1,231 @@
+our_sku,model,brand,product,finish,size,unit,category,our_price
+FH-1000,HA-6000,Halvard,Frying Pan,Stainless,20,cm,Pans,20.99
+FH-1001,HA-7811,Halvard,Frying Pan,Stainless,24,cm,Pans,28.99
+FH-1002,HA-1728,Halvard,Frying Pan,Stainless,28,cm,Pans,32.99
+FH-1003,HA-2136,Halvard,Frying Pan,Stainless,32,cm,Pans,38.99
+FH-1004,HA-6400,Halvard,Saucepan,Enamel,16,cm,Pans,29.99
+FH-1005,HA-2513,Halvard,Saucepan,Enamel,18,cm,Pans,33.99
+FH-1006,HA-8420,Halvard,Saucepan,Enamel,20,cm,Pans,37.99
+FH-1007,HA-1508,Halvard,Stock Pot,Stainless,6,l,Pots,39.99
+FH-1008,HA-4716,Halvard,Stock Pot,Stainless,8,l,Pots,46.99
+FH-1009,HA-2529,Halvard,Stock Pot,Stainless,12,l,Pots,52.99
+FH-1010,HA-2309,Halvard,Dutch Oven,Cast Iron,3.8,l,Pots,72.99
+FH-1011,HA-3415,Halvard,Dutch Oven,Cast Iron,5.2,l,Pots,77.99
+FH-1012,HA-1829,Halvard,Dutch Oven,Cast Iron,6.7,l,Pots,96.99
+FH-1013,HA-5007,Halvard,Wok,Nonstick,30,cm,Pans,31.99
+FH-1014,HA-6815,Halvard,Wok,Nonstick,36,cm,Pans,37.99
+FH-1015,HA-2009,Halvard,Chef's Knife,Stainless,15,cm,Knives & Boards,33.99
+FH-1016,HA-7315,Halvard,Chef's Knife,Stainless,20,cm,Knives & Boards,44.99
+FH-1017,HA-4629,Halvard,Chef's Knife,Stainless,23,cm,Knives & Boards,55.99
+FH-1018,HA-2907,Halvard,Kettle,Glass,1.2,l,Tea & Coffee,30.99
+FH-1019,HA-9511,Halvard,Kettle,Glass,1.7,l,Tea & Coffee,39.99
+FH-1020,HA-5305,Halvard,French Press,Stainless,0.35,l,Tea & Coffee,18.99
+FH-1022,HA-1704,Halvard,Baking Sheet,Aluminium,33,cm,Baking,13.99
+FH-1023,HA-9717,Halvard,Baking Sheet,Aluminium,45,cm,Baking,15.99
+FH-1024,HA-1207,Halvard,Colander,Enamel,24,cm,Prep & Storage,13.99
+FH-1025,HA-8811,Halvard,Colander,Enamel,28,cm,Prep & Storage,16.99
+FH-1026,HA-2603,Halvard,Teapot,Cast Iron,0.8,l,Tea & Coffee,23.99
+FH-1027,HA-7311,Halvard,Teapot,Cast Iron,1.2,l,Tea & Coffee,27.99
+FH-1028,HA-2706,Halvard,Grill Pan,Nonstick,26,cm,Pans,34.99
+FH-1029,HA-4516,Halvard,Grill Pan,Nonstick,28,cm,Pans,40.99
+FH-1031,HA-2913,Halvard,Storage Jar Set,Ceramic,6,pc,Prep & Storage,24.99
+FH-1032,BR-4304,Brennick,Saucepan,Stainless,16,cm,Pans,28.99
+FH-1033,BR-6318,Brennick,Saucepan,Stainless,18,cm,Pans,37.99
+FH-1034,BR-8225,Brennick,Saucepan,Stainless,20,cm,Pans,46.99
+FH-1035,BR-6808,Brennick,Stock Pot,Stainless,6,l,Pots,46.99
+FH-1036,BR-6116,Brennick,Stock Pot,Stainless,8,l,Pots,53.99
+FH-1037,BR-9126,Brennick,Stock Pot,Stainless,12,l,Pots,61.99
+FH-1038,BR-2405,Brennick,Wok,Carbon Steel,30,cm,Pans,37.99
+FH-1039,BR-2310,Brennick,Wok,Carbon Steel,36,cm,Pans,46.99
+FH-1040,BR-8800,Brennick,Chef's Knife,Carbon Steel,15,cm,Knives & Boards,38.99
+FH-1041,BR-3619,Brennick,Chef's Knife,Carbon Steel,20,cm,Knives & Boards,51.99
+FH-1042,BR-9124,Brennick,Chef's Knife,Carbon Steel,23,cm,Knives & Boards,65.99
+FH-1043,BR-2501,Brennick,Cutting Board,Walnut,30,cm,Knives & Boards,21.99
+FH-1044,BR-6917,Brennick,Cutting Board,Walnut,40,cm,Knives & Boards,26.99
+FH-1045,BR-2022,Brennick,Cutting Board,Walnut,50,cm,Knives & Boards,31.99
+FH-1046,BR-7102,Brennick,Kettle,Glass,1.2,l,Tea & Coffee,36.99
+FH-1047,BR-3618,Brennick,Kettle,Glass,1.7,l,Tea & Coffee,42.99
+FH-1048,BR-7704,Brennick,French Press,Glass,0.35,l,Tea & Coffee,22.99
+FH-1049,BR-2114,Brennick,French Press,Glass,1,l,Tea & Coffee,31.99
+FH-1050,BR-3808,Brennick,Mixing Bowl Set,Glass,3,pc,Baking,26.99
+FH-1051,BR-7415,Brennick,Mixing Bowl Set,Glass,5,pc,Baking,33.99
+FH-1052,BR-4006,Brennick,Baking Sheet,Aluminium,33,cm,Baking,16.99
+FH-1053,BR-3913,Brennick,Baking Sheet,Aluminium,45,cm,Baking,20.99
+FH-1054,BR-1304,Brennick,Colander,Stainless,24,cm,Prep & Storage,16.99
+FH-1055,BR-3419,Brennick,Colander,Stainless,28,cm,Prep & Storage,21.99
+FH-1056,BR-5405,Brennick,Teapot,Glass,0.8,l,Tea & Coffee,28.99
+FH-1057,BR-2313,Brennick,Teapot,Glass,1.2,l,Tea & Coffee,35.99
+FH-1058,BR-8909,Brennick,Grill Pan,Nonstick,26,cm,Pans,39.99
+FH-1059,BR-7115,Brennick,Grill Pan,Nonstick,28,cm,Pans,44.99
+FH-1060,KI-3507,Kilnworth,Frying Pan,Carbon Steel,20,cm,Pans,32.99
+FH-1061,KI-6515,Kilnworth,Frying Pan,Carbon Steel,24,cm,Pans,35.99
+FH-1062,KI-6027,Kilnworth,Frying Pan,Carbon Steel,28,cm,Pans,46.99
+FH-1063,KI-2032,Kilnworth,Frying Pan,Carbon Steel,32,cm,Pans,52.99
+FH-1064,KI-8809,Kilnworth,Dutch Oven,Cast Iron,3.8,l,Pots,99.99
+FH-1065,KI-9415,Kilnworth,Dutch Oven,Cast Iron,5.2,l,Pots,112.99
+FH-1066,KI-8022,Kilnworth,Dutch Oven,Cast Iron,6.7,l,Pots,136.99
+FH-1067,KI-7702,Kilnworth,Wok,Carbon Steel,30,cm,Pans,42.99
+FH-1068,KI-3413,Kilnworth,Wok,Carbon Steel,36,cm,Pans,44.99
+FH-1069,KI-8505,Kilnworth,Chef's Knife,Stainless,15,cm,Knives & Boards,44.99
+FH-1070,KI-6312,Kilnworth,Chef's Knife,Stainless,20,cm,Knives & Boards,58.99
+FH-1071,KI-5527,Kilnworth,Chef's Knife,Stainless,23,cm,Knives & Boards,72.99
+FH-1072,KI-6308,Kilnworth,Cutting Board,Maple,30,cm,Knives & Boards,22.99
+FH-1073,KI-2918,Kilnworth,Cutting Board,Maple,40,cm,Knives & Boards,31.99
+FH-1074,KI-6622,Kilnworth,Cutting Board,Maple,50,cm,Knives & Boards,43.99
+FH-1075,KI-3202,Kilnworth,Kettle,Stainless,1.2,l,Tea & Coffee,42.99
+FH-1076,KI-2518,Kilnworth,Kettle,Stainless,1.7,l,Tea & Coffee,49.99
+FH-1077,KI-2308,Kilnworth,French Press,Stainless,0.35,l,Tea & Coffee,23.99
+FH-1078,KI-3414,Kilnworth,French Press,Stainless,1,l,Tea & Coffee,32.99
+FH-1079,KI-1807,Kilnworth,Baking Sheet,Aluminium,33,cm,Baking,16.99
+FH-1080,KI-7419,Kilnworth,Baking Sheet,Aluminium,45,cm,Baking,21.99
+FH-1081,KI-7508,Kilnworth,Colander,Enamel,24,cm,Prep & Storage,20.99
+FH-1082,KI-7413,Kilnworth,Colander,Enamel,28,cm,Prep & Storage,25.99
+FH-1083,KI-8103,Kilnworth,Teapot,Cast Iron,0.8,l,Tea & Coffee,37.99
+FH-1084,KI-2716,Kilnworth,Teapot,Cast Iron,1.2,l,Tea & Coffee,41.99
+FH-1085,KI-9503,Kilnworth,Grill Pan,Cast Iron,26,cm,Pans,44.99
+FH-1086,KI-3714,Kilnworth,Grill Pan,Cast Iron,28,cm,Pans,55.99
+FH-1087,KI-9205,Kilnworth,Storage Jar Set,Glass,3,pc,Prep & Storage,21.99
+FH-1088,KI-2717,Kilnworth,Storage Jar Set,Glass,6,pc,Prep & Storage,28.99
+FH-1089,EL-7202,Ellery,Frying Pan,Carbon Steel,20,cm,Pans,37.99
+FH-1090,EL-3812,Ellery,Frying Pan,Carbon Steel,24,cm,Pans,47.99
+FH-1091,EL-7526,Ellery,Frying Pan,Carbon Steel,28,cm,Pans,51.99
+FH-1092,EL-3535,Ellery,Frying Pan,Carbon Steel,32,cm,Pans,60.99
+FH-1093,EL-5308,Ellery,Saucepan,Stainless,16,cm,Pans,41.99
+FH-1094,EL-1216,Ellery,Saucepan,Stainless,18,cm,Pans,48.99
+FH-1095,EL-8924,Ellery,Saucepan,Stainless,20,cm,Pans,57.99
+FH-1096,EL-2301,Ellery,Dutch Oven,Cast Iron,3.8,l,Pots,99.99
+FH-1097,EL-1512,Ellery,Dutch Oven,Cast Iron,5.2,l,Pots,134.99
+FH-1098,EL-2626,Ellery,Dutch Oven,Cast Iron,6.7,l,Pots,170.99
+FH-1100,EL-7519,Ellery,Wok,Nonstick,36,cm,Pans,56.99
+FH-1101,EL-1702,Ellery,Chef's Knife,Carbon Steel,15,cm,Knives & Boards,52.99
+FH-1102,EL-1914,Ellery,Chef's Knife,Carbon Steel,20,cm,Knives & Boards,75.99
+FH-1103,EL-9121,Ellery,Chef's Knife,Carbon Steel,23,cm,Knives & Boards,89.99
+FH-1105,EL-5318,Ellery,Kettle,Stainless,1.7,l,Tea & Coffee,58.99
+FH-1106,EL-1508,Ellery,French Press,Glass,0.35,l,Tea & Coffee,30.99
+FH-1107,EL-2412,Ellery,French Press,Glass,1,l,Tea & Coffee,37.99
+FH-1108,EL-9004,Ellery,Mixing Bowl Set,Glass,3,pc,Baking,33.99
+FH-1109,EL-3614,Ellery,Mixing Bowl Set,Glass,5,pc,Baking,45.99
+FH-1110,EL-5400,Ellery,Baking Sheet,Nonstick,33,cm,Baking,21.99
+FH-1111,EL-1410,Ellery,Baking Sheet,Nonstick,45,cm,Baking,24.99
+FH-1112,EL-7507,Ellery,Colander,Stainless,24,cm,Prep & Storage,21.99
+FH-1113,EL-6711,Ellery,Colander,Stainless,28,cm,Prep & Storage,27.99
+FH-1115,EL-6018,Ellery,Teapot,Glass,1.2,l,Tea & Coffee,47.99
+FH-1116,EL-5303,Ellery,Grill Pan,Cast Iron,26,cm,Pans,54.99
+FH-1117,EL-9112,Ellery,Grill Pan,Cast Iron,28,cm,Pans,54.99
+FH-1118,EL-2600,Ellery,Storage Jar Set,Glass,3,pc,Prep & Storage,24.99
+FH-1119,EL-4216,Ellery,Storage Jar Set,Glass,6,pc,Prep & Storage,34.99
+FH-1120,CO-9504,Corvo,Saucepan,Enamel,16,cm,Pans,27.99
+FH-1121,CO-9814,Corvo,Saucepan,Enamel,18,cm,Pans,28.99
+FH-1122,CO-3322,Corvo,Saucepan,Enamel,20,cm,Pans,33.99
+FH-1124,CO-4913,Corvo,Dutch Oven,Enamel,5.2,l,Pots,84.99
+FH-1125,CO-1025,Corvo,Dutch Oven,Enamel,6.7,l,Pots,103.99
+FH-1126,CO-4108,Corvo,Wok,Carbon Steel,30,cm,Pans,32.99
+FH-1127,CO-2114,Corvo,Wok,Carbon Steel,36,cm,Pans,38.99
+FH-1128,CO-1204,Corvo,Cutting Board,Walnut,30,cm,Knives & Boards,16.99
+FH-1129,CO-3911,Corvo,Cutting Board,Walnut,40,cm,Knives & Boards,23.99
+FH-1130,CO-7722,Corvo,Cutting Board,Walnut,50,cm,Knives & Boards,29.99
+FH-1131,CO-5905,Corvo,Kettle,Enamel,1.2,l,Tea & Coffee,30.99
+FH-1132,CO-7312,Corvo,Kettle,Enamel,1.7,l,Tea & Coffee,35.99
+FH-1134,CO-9918,Corvo,French Press,Glass,1,l,Tea & Coffee,24.99
+FH-1135,CO-8200,Corvo,Mixing Bowl Set,Ceramic,3,pc,Baking,22.99
+FH-1136,CO-8413,Corvo,Mixing Bowl Set,Ceramic,5,pc,Baking,25.99
+FH-1137,CO-5807,Corvo,Colander,Stainless,24,cm,Prep & Storage,13.99
+FH-1138,CO-9010,Corvo,Colander,Stainless,28,cm,Prep & Storage,17.99
+FH-1139,CO-4300,Corvo,Teapot,Cast Iron,0.8,l,Tea & Coffee,25.99
+FH-1140,CO-1818,Corvo,Teapot,Cast Iron,1.2,l,Tea & Coffee,33.99
+FH-1141,CO-4201,Corvo,Storage Jar Set,Ceramic,3,pc,Prep & Storage,18.99
+FH-1142,CO-4013,Corvo,Storage Jar Set,Ceramic,6,pc,Prep & Storage,21.99
+FH-1143,PE-7306,Pelling,Frying Pan,Carbon Steel,20,cm,Pans,25.99
+FH-1144,PE-9714,Pelling,Frying Pan,Carbon Steel,24,cm,Pans,36.99
+FH-1145,PE-8823,Pelling,Frying Pan,Carbon Steel,28,cm,Pans,37.99
+FH-1146,PE-2835,Pelling,Frying Pan,Carbon Steel,32,cm,Pans,44.99
+FH-1147,PE-8909,Pelling,Saucepan,Nonstick,16,cm,Pans,30.99
+FH-1148,PE-7110,Pelling,Saucepan,Nonstick,18,cm,Pans,36.99
+FH-1149,PE-9621,Pelling,Saucepan,Nonstick,20,cm,Pans,43.99
+FH-1150,PE-7604,Pelling,Stock Pot,Enamel,6,l,Pots,45.99
+FH-1151,PE-6911,Pelling,Stock Pot,Enamel,8,l,Pots,58.99
+FH-1152,PE-8023,Pelling,Stock Pot,Enamel,12,l,Pots,65.99
+FH-1153,PE-6801,Pelling,Wok,Nonstick,30,cm,Pans,38.99
+FH-1154,PE-6714,Pelling,Wok,Nonstick,36,cm,Pans,45.99
+FH-1155,PE-1909,Pelling,Chef's Knife,Stainless,15,cm,Knives & Boards,40.99
+FH-1156,PE-7714,Pelling,Chef's Knife,Stainless,20,cm,Knives & Boards,58.99
+FH-1157,PE-2629,Pelling,Chef's Knife,Stainless,23,cm,Knives & Boards,67.99
+FH-1158,PE-5603,Pelling,Cutting Board,Bamboo,30,cm,Knives & Boards,20.99
+FH-1159,PE-7216,Pelling,Cutting Board,Bamboo,40,cm,Knives & Boards,24.99
+FH-1160,PE-1027,Pelling,Cutting Board,Bamboo,50,cm,Knives & Boards,36.99
+FH-1162,PE-5011,Pelling,Kettle,Enamel,1.7,l,Tea & Coffee,45.99
+FH-1163,PE-2503,Pelling,Mixing Bowl Set,Glass,3,pc,Baking,26.99
+FH-1164,PE-4714,Pelling,Mixing Bowl Set,Glass,5,pc,Baking,33.99
+FH-1166,PE-1614,Pelling,Baking Sheet,Aluminium,45,cm,Baking,17.99
+FH-1167,PE-9102,Pelling,Colander,Enamel,24,cm,Prep & Storage,16.99
+FH-1168,PE-4416,Pelling,Colander,Enamel,28,cm,Prep & Storage,20.99
+FH-1169,PE-6400,Pelling,Teapot,Cast Iron,0.8,l,Tea & Coffee,32.99
+FH-1170,PE-9016,Pelling,Teapot,Cast Iron,1.2,l,Tea & Coffee,41.99
+FH-1171,PE-2000,Pelling,Grill Pan,Cast Iron,26,cm,Pans,41.99
+FH-1172,PE-6217,Pelling,Grill Pan,Cast Iron,28,cm,Pans,43.99
+FH-1173,TR-1608,Tamsin & Rowe,Frying Pan,Carbon Steel,20,cm,Pans,30.99
+FH-1174,TR-7016,Tamsin & Rowe,Frying Pan,Carbon Steel,24,cm,Pans,38.99
+FH-1175,TR-4824,Tamsin & Rowe,Frying Pan,Carbon Steel,28,cm,Pans,45.99
+FH-1177,TR-8106,Tamsin & Rowe,Saucepan,Nonstick,16,cm,Pans,35.99
+FH-1178,TR-9212,Tamsin & Rowe,Saucepan,Nonstick,18,cm,Pans,40.99
+FH-1179,TR-7427,Tamsin & Rowe,Saucepan,Nonstick,20,cm,Pans,47.99
+FH-1180,TR-6706,Tamsin & Rowe,Stock Pot,Enamel,6,l,Pots,49.99
+FH-1181,TR-3413,Tamsin & Rowe,Stock Pot,Enamel,8,l,Pots,62.99
+FH-1182,TR-5328,Tamsin & Rowe,Stock Pot,Enamel,12,l,Pots,70.99
+FH-1183,TR-8203,Tamsin & Rowe,Dutch Oven,Enamel,3.8,l,Pots,96.99
+FH-1185,TR-7723,Tamsin & Rowe,Dutch Oven,Enamel,6.7,l,Pots,143.99
+FH-1186,TR-7304,Tamsin & Rowe,Wok,Carbon Steel,30,cm,Pans,43.99
+FH-1187,TR-5612,Tamsin & Rowe,Wok,Carbon Steel,36,cm,Pans,55.99
+FH-1188,TR-2104,Tamsin & Rowe,Chef's Knife,Stainless,15,cm,Knives & Boards,49.99
+FH-1190,TR-6524,Tamsin & Rowe,Chef's Knife,Stainless,23,cm,Knives & Boards,80.99
+FH-1191,TR-2600,Tamsin & Rowe,Cutting Board,Bamboo,30,cm,Knives & Boards,24.99
+FH-1192,TR-7019,Tamsin & Rowe,Cutting Board,Bamboo,40,cm,Knives & Boards,32.99
+FH-1193,TR-1926,Tamsin & Rowe,Cutting Board,Bamboo,50,cm,Knives & Boards,44.99
+FH-1194,TR-6907,Tamsin & Rowe,Kettle,Enamel,1.2,l,Tea & Coffee,38.99
+FH-1195,TR-2313,Tamsin & Rowe,Kettle,Enamel,1.7,l,Tea & Coffee,51.99
+FH-1196,TR-9907,Tamsin & Rowe,French Press,Glass,0.35,l,Tea & Coffee,23.99
+FH-1197,TR-1510,Tamsin & Rowe,French Press,Glass,1,l,Tea & Coffee,36.99
+FH-1198,TR-9204,Tamsin & Rowe,Mixing Bowl Set,Stainless,3,pc,Baking,29.99
+FH-1199,TR-9014,Tamsin & Rowe,Mixing Bowl Set,Stainless,5,pc,Baking,37.99
+FH-1200,TR-2201,Tamsin & Rowe,Baking Sheet,Aluminium,33,cm,Baking,16.99
+FH-1201,TR-8413,Tamsin & Rowe,Baking Sheet,Aluminium,45,cm,Baking,21.99
+FH-1202,TR-1108,Tamsin & Rowe,Colander,Stainless,24,cm,Prep & Storage,18.99
+FH-1203,TR-6814,Tamsin & Rowe,Colander,Stainless,28,cm,Prep & Storage,26.99
+FH-1204,TR-7008,Tamsin & Rowe,Teapot,Ceramic,0.8,l,Tea & Coffee,32.99
+FH-1205,TR-4110,Tamsin & Rowe,Teapot,Ceramic,1.2,l,Tea & Coffee,46.99
+FH-1206,TR-1700,Tamsin & Rowe,Grill Pan,Nonstick,26,cm,Pans,41.99
+FH-1207,TR-9616,Tamsin & Rowe,Grill Pan,Nonstick,28,cm,Pans,46.99
+FH-1208,TR-5703,Tamsin & Rowe,Storage Jar Set,Ceramic,3,pc,Prep & Storage,23.99
+FH-1210,VA-3500,Vantor,Frying Pan,Carbon Steel,20,cm,Pans,37.99
+FH-1211,VA-7411,Vantor,Frying Pan,Carbon Steel,24,cm,Pans,43.99
+FH-1212,VA-3524,Vantor,Frying Pan,Carbon Steel,28,cm,Pans,52.99
+FH-1213,VA-3433,Vantor,Frying Pan,Carbon Steel,32,cm,Pans,59.99
+FH-1214,VA-2309,Vantor,Saucepan,Nonstick,16,cm,Pans,41.99
+FH-1215,VA-3313,Vantor,Saucepan,Nonstick,18,cm,Pans,49.99
+FH-1216,VA-9520,Vantor,Saucepan,Nonstick,20,cm,Pans,57.99
+FH-1217,VA-1309,Vantor,Dutch Oven,Cast Iron,3.8,l,Pots,105.99
+FH-1218,VA-1610,Vantor,Dutch Oven,Cast Iron,5.2,l,Pots,134.99
+FH-1219,VA-6725,Vantor,Dutch Oven,Cast Iron,6.7,l,Pots,182.99
+FH-1220,VA-5203,Vantor,Wok,Carbon Steel,30,cm,Pans,45.99
+FH-1221,VA-7717,Vantor,Wok,Carbon Steel,36,cm,Pans,51.99
+FH-1223,VA-2310,Vantor,Chef's Knife,Carbon Steel,20,cm,Knives & Boards,60.99
+FH-1224,VA-2025,Vantor,Chef's Knife,Carbon Steel,23,cm,Knives & Boards,82.99
+FH-1225,VA-3606,Vantor,Cutting Board,Maple,30,cm,Knives & Boards,25.99
+FH-1226,VA-4916,Vantor,Cutting Board,Maple,40,cm,Knives & Boards,32.99
+FH-1227,VA-7023,Vantor,Cutting Board,Maple,50,cm,Knives & Boards,45.99
+FH-1228,VA-5105,Vantor,Kettle,Stainless,1.2,l,Tea & Coffee,50.99
+FH-1229,VA-7010,Vantor,Kettle,Stainless,1.7,l,Tea & Coffee,58.99
+FH-1230,VA-1506,Vantor,French Press,Stainless,0.35,l,Tea & Coffee,25.99
+FH-1231,VA-1810,Vantor,French Press,Stainless,1,l,Tea & Coffee,36.99
+FH-1232,VA-5305,Vantor,Mixing Bowl Set,Ceramic,3,pc,Baking,31.99
+FH-1233,VA-8810,Vantor,Mixing Bowl Set,Ceramic,5,pc,Baking,42.99
+FH-1234,VA-4504,Vantor,Baking Sheet,Nonstick,33,cm,Baking,18.99
+FH-1235,VA-8611,Vantor,Baking Sheet,Nonstick,45,cm,Baking,24.99
+FH-1236,VA-6906,Vantor,Colander,Enamel,24,cm,Prep & Storage,22.99
+FH-1237,VA-6517,Vantor,Colander,Enamel,28,cm,Prep & Storage,25.99
+FH-1238,VA-4802,Vantor,Teapot,Ceramic,0.8,l,Tea & Coffee,41.99
+FH-1239,VA-5115,Vantor,Teapot,Ceramic,1.2,l,Tea & Coffee,48.99
+FH-1240,VA-7503,Vantor,Grill Pan,Cast Iron,26,cm,Pans,52.99
+FH-1241,VA-3013,Vantor,Grill Pan,Cast Iron,28,cm,Pans,59.99
+FH-1242,VA-8008,Vantor,Storage Jar Set,Ceramic,3,pc,Prep & Storage,24.99
+FH-1243,VA-6411,Vantor,Storage Jar Set,Ceramic,6,pc,Prep & Storage,38.99

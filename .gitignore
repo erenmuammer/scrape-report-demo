@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+data/pricewatch.db
+state/
+site/
+out/
+drafts/
+marketing/work/
+*.pyc
+.DS_Store

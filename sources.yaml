@@ -1,0 +1,67 @@
+# What the collector watches. ${NAME} is read from the environment or from .env.
+# When a shop changes its layout, the fix is usually a selector here.
+
+sources:
+  - id: kettlewick
+    name: Kettlewick Cookware
+    method: http                      # plain HTML, numbered pages
+    start_url: ${SHOP_BASE}/kettlewick/index.html
+    min_interval: 0.5                 # seconds between requests to this host
+    max_pages: 40
+    selectors:
+      card: article.product
+      key_attr: data-sku
+      name: .product-title
+      price: .price
+      stock: .stock
+      next: a[rel=next]
+
+  - id: panfield
+    name: Panfield Home
+    method: browser                   # catalog is drawn by JavaScript, so Playwright reads it
+    start_url: ${SHOP_BASE}/panfield/index.html
+    min_interval: 0.5
+    max_pages: 40
+    selectors:
+      card: .tile
+      key_attr: data-id
+      name: .t
+      model: .no
+      price: .p
+      stock: .q
+      next_button: "#next"
+
+  - id: copperlane
+    name: Copperlane Kitchen
+    method: http                      # rate limited, fails now and then
+    start_url: ${COPPERLANE_BASE}/catalog?page=1
+    min_interval: 1.0                 # robots.txt asks for 1 s anyway
+    max_pages: 40
+    selectors:
+      card: tr.item
+      key_attr: data-sku
+      name: td.name
+      price: td.price
+      stock: td.avail
+      next: a.next
+
+  # A public practice site built to be scraped (toscrape.com). Off by default;
+  # turn on with SOURCES_EXTRA=books. Not matched to our catalog, prices in GBP.
+  - id: books
+    name: Books to Scrape (practice site)
+    enabled: ${SOURCES_EXTRA_BOOKS}
+    method: http
+    match: false
+    currency: GBP
+    start_url: https://books.toscrape.com/catalogue/category/books/travel_2/index.html
+    min_interval: 1.0
+    max_pages: 3
+    selectors:
+      card: article.product_pod
+      key_selector: h3 a
+      key_attr: href
+      name: h3 a
+      name_attr: title
+      price: .price_color
+      stock: .availability
+      next: li.next a

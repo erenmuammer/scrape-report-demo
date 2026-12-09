@@ -1,0 +1,90 @@
+name: price watch
+
+# Every hour: collect from the live demo shops, update the report and the dashboard,
+# send the daily email when it is due, then change the demo shops for the next run
+# and publish everything to GitHub Pages.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: price-watch
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      SHOP_BASE: https://erenmuammer.github.io/scrape-report-demo
+      COPPERLANE_BASE: http://127.0.0.1:8803
+      DASHBOARD_URL: https://erenmuammer.github.io/scrape-report-demo/dashboard/
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      REPORT_TO: ${{ secrets.REPORT_TO }}
+      SEND_HOUR_UTC: "7"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: |
+          pip install -q -r requirements.txt
+          python -m playwright install --with-deps chromium-headless-shell
+
+      - name: Restore the database and the shop state
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/pricewatch.db
+            state/shops.json
+          key: watch-${{ github.run_id }}
+          restore-keys: watch-
+
+      - name: Start the demo shops
+        run: |
+          test -f state/shops.json || python -m shops.state init
+          nohup python -m shops.copperlane --port 8803 > copperlane.log 2>&1 &
+          sleep 1
+
+      - name: Collect, report, email
+        run: |
+          if curl -fsS -o /dev/null "$SHOP_BASE/kettlewick/index.html"; then
+            python -m pricewatch run --trigger ${{ github.event_name }} --daily
+          else
+            echo "The shops are not live yet; this run only publishes them."
+          fi
+          python -m pricewatch status -n 1 | tee -a run-log.txt
+
+      - name: Change the demo shops for the next run
+        run: |
+          python -m shops.state tick
+          python -m shops.build
+
+      - name: Save the database and the shop state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/pricewatch.db
+            state/shops.json
+          key: watch-${{ github.run_id }}
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
